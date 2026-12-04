@@ -1,0 +1,16 @@
+numpy
+sounddevice
+soundfile
+anthropic
+pyirsdk
+pyyaml
+edge-tts
+pyttsx3
+keyboard
+ctranslate2
+tokenizers
+huggingface_hub
+nvidia-cublas-cu12        # GPU speech recognition (cuBLAS 12)
+nvidia-cudnn-cu12>=9,<10  # GPU speech recognition (cuDNN 9)
+pytest
+# then: pip install --no-deps faster-whisper

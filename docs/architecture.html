@@ -1,0 +1,345 @@
+<title>Race Engineer Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a pit-wall briefing pack. Narrow reading column, wide diagram panels, timing-screen labels. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #15181d;
+  --muted: #5b6470;
+  --line: #dde1e7;
+  --accent: #e2471f;        /* race orange, same as the app */
+  --accent-soft: #fde7e0;
+  --ok: #1f8a4c;
+  --warn: #a86b00;
+  --bad: #c0392b;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --surface: #171b21; --ink: #e8ebf0; --muted: #98a2ae; --line: #2a3039;
+    --accent: #ff6a45; --accent-soft: #3a1d15; --ok: #4cc27f; --warn: #e0a83a; --bad: #ff6b5e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171b21; --ink: #e8ebf0; --muted: #98a2ae; --line: #2a3039;
+  --accent: #ff6a45; --accent-soft: #3a1d15; --ok: #4cc27f; --warn: #e0a83a; --bad: #ff6b5e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 48px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); text-transform: uppercase; }
+h2 { font-size: 1.9rem; text-transform: uppercase; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 64ch; }
+header { display: grid; gap: 14px; border-bottom: 3px solid var(--accent); padding-bottom: 24px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.panel pre.mermaid { margin: 0; display: flex; justify-content: center; min-width: 640px; background: transparent; }
+.caption { font-size: 0.85rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { text-align: left; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td code, p code, li code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+.tbl { overflow-x: auto; }
+.tbl table { min-width: 620px; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); } .pill.mute { color: var(--muted); }
+.timeline { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.step { position: relative; padding: 0 0 18px 22px; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.step h3 { font-size: 1.1rem; }
+.step p { color: var(--muted); font-size: 0.92rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid2 > * { min-width: 0; }
+.finding { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.finding .quote { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Briefing pack · 29 Nov 2026</span>
+    <h1>Race Engineer Architecture</h1>
+    <p class="lede">An AI race engineer that reads live telemetry from Le Mans Ultimate, F1 25 and iRacing, talks to you over a team-radio voice, coaches you corner by corner, runs race strategy, and answers when you key the mic on your wheel.</p>
+    <div class="stats">
+      <span><b>~6,000</b> lines of Python</span>
+      <span><b>38</b> files</span>
+      <span><b>34</b> tests passing</span>
+      <span><b>3</b> sims + demo</span>
+      <span><b>3</b> paid/online services</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">01 · The big picture</span>
+    <h2>How it fits together</h2>
+    <p class="prose">Everything runs on your PC in one Python process. Telemetry flows left to right into the engineer, which decides what to say and when. Your voice flows the other way: wheel button, mic, speech recognition, then a reply. Only three things leave the machine: text sent to ElevenLabs or Microsoft to be spoken, and your questions (with a telemetry summary) sent to Claude.</p>
+    <div class="panel">
+<pre class="mermaid">
+flowchart LR
+  subgraph SIMS["Sims (your PC)"]
+    LMU["Le Mans Ultimate<br/>shared memory LMU_Data"]
+    F1["F1 25<br/>UDP port 20777"]
+    IR["iRacing<br/>SDK memory map"]
+    MOCK["Demo race<br/>mock sim"]
+  end
+  subgraph CORE["Engineer core"]
+    AD["Sim adapters<br/>sims/*.py"]
+    SNAP(["Snapshot<br/>model.py"])
+    TR["Tracker<br/>laps, fuel, gaps"]
+    CO["Coach<br/>corner analysis"]
+    ST["Strategist<br/>stops, window, undercut"]
+    EN["Engineer rules<br/>calls.py"]
+    RQ["Radio queue<br/>waits for straights"]
+    SPT["Spotter<br/>car left / clear"]
+    BR["Brain<br/>local answers + Claude"]
+  end
+  subgraph VOICE["Voice"]
+    SP["Speaker + radio FX"]
+    PTT["Push-to-talk<br/>MOZA button 21"]
+    STT["Whisper small.en<br/>RTX 4090"]
+  end
+  subgraph CLOUD["Online services"]
+    EL["ElevenLabs<br/>your cloned voice"]
+    MS["Microsoft neural voice<br/>fallback"]
+    CL["Claude Haiku 5.5"]
+  end
+  GUI["Desktop app<br/>gui.py"]
+  LMU --> AD
+  F1 --> AD
+  IR --> AD
+  MOCK --> AD
+  AD --> SNAP --> TR
+  TR --> CO --> EN
+  TR --> ST --> EN
+  EN --> RQ --> SP
+  SNAP --> SPT
+  SPT -- "cuts in, holds chatter" --> SP
+  SPT -. hold .-> RQ
+  SP --> EL
+  SP -. "if ElevenLabs fails" .-> MS
+  SP --> HP["Headphones<br/>Shure MV7"]
+  PTT --> STT --> BR
+  BR --> CL
+  BR --> RQ
+  GUI --- EN
+  GUI --- SP
+</pre>
+    </div>
+    <p class="caption">Solid arrows are the normal path. The dotted arrow is the fallback chain: ElevenLabs, then Microsoft's free voice, then the offline Windows voice.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">02 · One radio exchange</span>
+    <h2>You key the mic</h2>
+    <p class="prose">What happens between pressing button 21 and hearing an answer, with the timings measured on your machine.</p>
+    <div class="panel">
+<pre class="mermaid">
+sequenceDiagram
+  participant You
+  participant PTT as Push-to-talk
+  participant W as Whisper (GPU)
+  participant B as Brain
+  participant C as Claude Haiku 5.5
+  participant Q as Radio queue
+  participant S as Speaker
+  participant E as ElevenLabs
+  You->>PTT: hold button 21
+  PTT->>You: chirp, engineer cut off
+  You->>PTT: release
+  PTT->>W: recorded audio
+  W->>B: text, about 0.15 s
+  alt fuel, gaps, tyres, box, plan
+    B->>Q: instant local answer
+  else open question or car feel
+    B->>C: question + telemetry summary
+    C->>B: reply, about 1 to 2 s
+    B->>Q: trimmed to two sentences
+  end
+  Q->>S: reply goes out first
+  S->>E: first sentence
+  E->>S: audio, about 0.3 s
+  S->>You: beep, voice, squelch
+</pre>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">03 · Every lap</span>
+    <h2>What happens at the line</h2>
+    <div class="grid2">
+      <div class="prose" style="display:grid; gap:12px">
+        <p>The tracker samples the car 20 times a second and keeps a distance-based trace of every lap: speed, throttle and brake in 5 m bins.</p>
+        <p>When you cross the line it closes the lap, records fuel and virtual energy used, sector times and gaps, then hands the lap to three places at once:</p>
+        <ul>
+          <li><b>Coach</b> finds the corners in your reference lap and compares brake point, apex speed and throttle pick-up.</li>
+          <li><b>Strategist</b> updates consumption, tyre degradation, the pit window and where you'd rejoin.</li>
+          <li><b>Engineer rules</b> build the lap call: time, personal best, gaps and trend, energy margin, tyres, one coaching point.</li>
+        </ul>
+        <p>The radio queue then holds the call until you're on a straight (throttle down, wheel straight, no braking) and drops anything that's gone stale. Flags, limiter and box calls skip the queue.</p>
+      </div>
+      <div class="panel">
+<pre class="mermaid">
+flowchart TB
+  A["Snapshot 20 Hz"] --> B{"Lap complete?"}
+  B -- no --> C["Add to lap trace<br/>check flags, pit lane,<br/>traffic, damage"]
+  B -- yes --> D["LapRecord<br/>time, fuel, energy,<br/>sectors, gaps"]
+  D --> E["Coach<br/>corner deltas"]
+  D --> F["Strategist<br/>plan update"]
+  D --> G["Lap summary call"]
+  E --> H["Coaching call"]
+  F --> I["Strategy calls<br/>undercut, cover, box"]
+  C --> Q["Radio queue"]
+  G --> Q
+  H --> Q
+  I --> Q
+  Q --> R{"On a straight?<br/>still fresh?"}
+  R -- yes --> S["Transmit"]
+  R -- critical --> S
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">04 · Services</span>
+    <h2>What it pulls from</h2>
+    <div class="panel tbl">
+      <table>
+        <thead><tr><th>Service</th><th>Used for</th><th>Where it runs</th><th>Cost</th><th>Credential</th></tr></thead>
+        <tbody>
+          <tr><td><b>ElevenLabs</b></td><td>The engineer's voice (your clone, Flash v2.5 model)</td><td>Online</td><td>About $0.30–0.50 per race, cached lines free</td><td><code>ELEVENLABS_API_KEY</code></td></tr>
+          <tr><td><b>Anthropic Claude Haiku 5.5</b></td><td>Open questions, car-feel complaints, banter</td><td>Online</td><td>About $0.03–0.05 per race</td><td><code>ANTHROPIC_API_KEY</code></td></tr>
+          <tr><td><b>Microsoft neural voices</b></td><td>Fallback voice (Ryan) if ElevenLabs fails</td><td>Online, unofficial free endpoint</td><td>Free</td><td>None</td></tr>
+          <tr><td><b>Windows SAPI</b></td><td>Last-resort offline voice (David)</td><td>Your PC</td><td>Free</td><td>None</td></tr>
+          <tr><td><b>Whisper small.en</b></td><td>Speech recognition for push-to-talk</td><td>Your PC, RTX 4090</td><td>Free</td><td>None (model downloaded once from Hugging Face)</td></tr>
+          <tr><td><b>Sim telemetry</b></td><td>LMU shared memory, F1 25 UDP, iRacing SDK</td><td>Your PC</td><td>Free</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Data that leaves your PC: text of each radio line (to ElevenLabs or Microsoft) and each open question with a telemetry summary (to Anthropic). No audio of your voice is sent anywhere; speech recognition is local.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">05 · Storage</span>
+    <h2>Where things live</h2>
+    <div class="panel tbl">
+      <table>
+        <thead><tr><th>Path</th><th>What</th><th>Size</th><th>Keep?</th></tr></thead>
+        <tbody>
+          <tr><td><code>race-engineer\config.toml</code></td><td>Your settings: voice, personality, wheel button</td><td>tiny</td><td><span class="pill ok">yours</span></td></tr>
+          <tr><td><code>race-engineer\config.example.toml</code></td><td>Every setting with defaults and comments</td><td>tiny</td><td><span class="pill mute">reference</span></td></tr>
+          <tr><td><code>race-engineer\gui_state.json</code></td><td>App choices: sim, radio level, devices, volume, window size</td><td>tiny</td><td><span class="pill mute">auto</span></td></tr>
+          <tr><td><code>race-engineer\logs\radio-*.log</code></td><td>Every session: radio, your messages, status and errors</td><td>557 KB</td><td><span class="pill ok">review after races</span></td></tr>
+          <tr><td><code>race-engineer\logs\crash.log</code></td><td>Thread stacks if the app ever dies in native code</td><td>tiny</td><td><span class="pill ok">debugging</span></td></tr>
+          <tr><td><code>race-engineer\cache\elevenlabs\</code></td><td>Every line spoken in your voice, as MP3 (139 so far)</td><td>5.6 MB</td><td><span class="pill ok">saves money</span></td></tr>
+          <tr><td><code>race-engineer\voice-samples\</code></td><td>Voice comparison WAVs</td><td>32 MB</td><td><span class="pill warn">safe to delete</span></td></tr>
+          <tr><td><code>race-engineer\.venv\</code></td><td>Python 3.15 environment with all libraries, incl. NVIDIA cuBLAS/cuDNN</td><td>2.2 GB</td><td><span class="pill ok">required</span></td></tr>
+          <tr><td><code>%USERPROFILE%\.cache\huggingface\</code></td><td>Whisper speech model</td><td>464 MB</td><td><span class="pill ok">required</span></td></tr>
+          <tr><td>Windows user environment</td><td><code>ANTHROPIC_API_KEY</code>, <code>ELEVENLABS_API_KEY</code> (set with <code>setx</code>)</td><td>n/a</td><td><span class="pill ok">keep private</span></td></tr>
+          <tr><td>Desktop + Start menu</td><td>"Race Engineer" shortcuts to <code>pythonw -m engineer.gui</code></td><td>n/a</td><td><span class="pill mute">auto</span></td></tr>
+          <tr><td>ElevenLabs account</td><td>Your voice clones and the recordings you uploaded</td><td>n/a</td><td><span class="pill warn">keep your originals</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">06 · Code map</span>
+    <h2>What each file does</h2>
+    <div class="panel tbl">
+      <table>
+        <thead><tr><th>Module</th><th>Role</th><th>Lines</th></tr></thead>
+        <tbody>
+          <tr><td><code>sims/lmu.py</code></td><td>Reads LMU's shared memory with a ctypes copy of its SDK layout</td><td>432</td></tr>
+          <tr><td><code>sims/f1_25.py</code></td><td>Parses F1 25 UDP packets (lap, telemetry, status, damage, session, events)</td><td>252</td></tr>
+          <tr><td><code>sims/iracing.py</code></td><td>iRacing through pyirsdk</td><td>167</td></tr>
+          <tr><td><code>sims/mock.py</code></td><td>Demo race: corners, mistakes, rivals who pit, safety car, tyre wear</td><td>219</td></tr>
+          <tr><td><code>model.py</code></td><td>The sim-agnostic Snapshot every adapter produces</td><td>161</td></tr>
+          <tr><td><code>tracker.py</code></td><td>Lap history, consumption, gap trends, race length, lap traces</td><td>354</td></tr>
+          <tr><td><code>coach.py</code></td><td>Finds corners and compares laps against your reference</td><td>240</td></tr>
+          <tr><td><code>tracks.py</code>, <code>tracks.toml</code></td><td>Real corner names (Ascari, La Source…) matched to detected corners in lap order</td><td>~300</td></tr>
+          <tr><td><code>spotter.py</code></td><td>Car left/right, three wide, clear, car close behind, debounced like a human spotter</td><td>140</td></tr>
+          <tr><td><code>strategy.py</code></td><td>Pit loss, degradation, stint limits, window, rejoin, undercut</td><td>252</td></tr>
+          <tr><td><code>calls.py</code></td><td>The engineer's rules: what to say, when, and in which personality</td><td>649</td></tr>
+          <tr><td><code>radio.py</code></td><td>Priority queue, waits for straights, drops stale calls</td><td>70</td></tr>
+          <tr><td><code>brain.py</code></td><td>Answers you: instant local intents, Claude for the rest</td><td>388</td></tr>
+          <tr><td><code>voice/tts.py</code>, <code>eleven.py</code></td><td>Voice engines, fallback chain, sentence pipelining, disk cache</td><td>466</td></tr>
+          <tr><td><code>voice/stt.py</code></td><td>Whisper on the GPU, push-to-talk on keyboard or wheel</td><td>208</td></tr>
+          <tr><td><code>voice/audio.py</code></td><td>Thread-safe playback and recording (the crash fix)</td><td>77</td></tr>
+          <tr><td><code>voice/fx.py</code></td><td>Team-radio filter, beep, squelch, push-to-talk chirps</td><td>72</td></tr>
+          <tr><td><code>app.py</code>, <code>gui.py</code></td><td>Main loop and the desktop app</td><td>738</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">07 · Build log</span>
+    <h2>What we built, in order</h2>
+    <div class="timeline">
+      <div class="step"><h3>Research</h3><p>How real F1 and WEC engineers use the radio, what each sim exposes, and the voice stack options.</p></div>
+      <div class="step"><h3>Core engineer</h3><p>Adapters for three sims, lap tracker, corner coach, rule-based calls, radio queue that waits for straights, mock sim and tests.</p></div>
+      <div class="step"><h3>Voice</h3><p>Radio filter, neural voice with offline fallback, Whisper push-to-talk, sentence pipelining for faster replies.</p></div>
+      <div class="step"><h3>Strategy</h3><p>Stops and window, rejoin prediction, undercut and cover calls, safety-car stops, pit-menu fill targets.</p></div>
+      <div class="step"><h3>ElevenLabs and your voice</h3><p>Paid voice backend with disk cache and circuit breaker; Charlie, then your own clone.</p></div>
+      <div class="step"><h3>First live sessions</h3><p>Fixed LMU struct alignment (4-byte shift), installed GPU libraries for Whisper, class-based gaps for multi-class, honest penalty call.</p></div>
+      <div class="step"><h3>Brain and cost</h3><p>Claude made optional and crash-proof, switched from Opus to Haiku 5.5, smarter local intents.</p></div>
+      <div class="step"><h3>Desktop app</h3><p>Window with status, live tiles, radio log, device pickers, volume, personality; push-to-talk sounds; Desktop and Start menu shortcuts.</p></div>
+      <div class="step"><h3>Monza review</h3><p>False fuel alarm, post-race chatter, brake-temperature false alarms, long answers, and the mid-race audio crash, all fixed today.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">08 · Latest race review</span>
+    <h2>Monza, two races</h2>
+    <p class="prose">Logs from 16:41 and 16:50. What worked: class position and class gaps, cold-tyre diagnosis, your personal best call, yellow and chequered flags, banter. What went wrong, and what's changed:</p>
+    <div class="grid2">
+      <div class="finding"><span class="pill bad">crash</span><h3>App died mid-race</h3><p class="quote">16:48:11 access violation in libportaudio64bit.dll</p><p>Push-to-talk stopped audio from another thread. Reproduced it, rewrote all playback and recording to be thread-safe, survived a 20 s stress test. Crashes now leave a trace in <code>crash.log</code>.</p></div>
+      <div class="finding"><span class="pill bad">false alarm</span><h3>"Fuel critical, box this lap"</h3><p class="quote">"we need 99 litres to the end"</p><p>Lap 1 consumption included the race-start fuel change, and an unknown race length was treated as 99 laps. Lap 1 is now excluded, outliers dropped, and urgent fuel calls need two good laps and a known race length.</p></div>
+      <div class="finding"><span class="pill warn">race length</span><h3>"Race length isn't showing"</h3><p class="quote">Claude, 16:44:15</p><p>Now read from LMU's session time remaining as a fallback, ignores placeholder lap counts, and uses whichever limit ends the race first.</p></div>
+      <div class="finding"><span class="pill warn">bad advice</span><h3>"Brakes running hot at 467"</h3><p class="quote">Claude, twice</p><p>467 and 580 °C are normal for race brakes. Claude now ignores brake temperatures below 800 °C unless you ask.</p></div>
+      <div class="finding"><span class="pill warn">coaching</span><h3>"Lost 4.6 seconds in turn 1"</h3><p class="quote">apex speed 18 k down</p><p>Losses over 1.5 s are now treated as a moment, not technique. Coaching starts a lap earlier in short races.</p></div>
+      <div class="finding"><span class="pill mute">polish</span><h3>Long answers, pit chatter</h3><p class="quote">"In the pit lane. Hit your marks." after the flag</p><p>Claude replies trimmed to two sentences unless you ask for detail. No pit-lane call after the chequered flag.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">09 · Next</span>
+    <h2>Making it better</h2>
+    <div class="panel tbl">
+      <table>
+        <thead><tr><th>Item</th><th>Why</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>A longer LMU race (20+ min)</td><td>Strategy, energy margins and coaching only show their value over several stints</td><td><span class="pill warn">to test</span></td></tr>
+          <tr><td>F1 25 and iRacing live</td><td>Adapters written against the specs, never run against the games</td><td><span class="pill warn">to test</span></td></tr>
+          <tr><td>Corner names per track</td><td>11 tracks in <code>tracks.toml</code>; positions are approximate, refine from each session's corner map</td><td><span class="pill ok">built</span></td></tr>
+          <tr><td>Spotter calls</td><td>Built for all three sims; LMU left/right needs one live check with <code>--diagnose</code></td><td><span class="pill warn">built, to verify</span></td></tr>
+          <tr><td>Post-race debrief</td><td>A short spoken or written summary from the log after the flag</td><td><span class="pill mute">idea</span></td></tr>
+          <tr><td>Cost meter</td><td>Live spend for ElevenLabs and Claude in the app</td><td><span class="pill mute">deferred</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,57 @@
+# Copy this file to config.toml and edit. Values in config.toml override these.
+
+[sim]
+sim = "auto"              # auto | lmu | f1 | iracing | mock
+f1_udp_port = 20777
+mock_speed = 1.0          # mock sim only: >1 runs faster than real time
+
+[engineer]
+verbosity = 2             # 0 critical only, 1 essentials, 2 full (default), 3 chatty
+coaching = true           # corner-by-corner feedback against your best lap
+driver_name = ""          # engineer uses it occasionally, e.g. "Good job, Sam"
+personality = "classic"   # classic (calm, terse) | banter (expressive, a bit funny)
+personality_notes = ""    # your own instructions for Claude, e.g. "Call me Sam. Tease me about my braking."
+min_gap_s = 2.5           # minimum silence between transmissions
+spotter = true            # "car left", "clear right", "three wide": turn off the in-game spotter if you use this
+
+[strategy]
+auto_strategy = true      # engineer calls undercuts, covers, safety-car stops and end-of-window boxes itself
+# pit_loss_s = 55         # time lost to a stop; defaults per sim, then measured from your own stops
+
+[voice]
+tts = "edge"              # elevenlabs (most natural, paid) | edge (neural, free) | sapi (offline) | none
+                          # if a voice fails mid-race it falls back: elevenlabs -> edge -> sapi
+
+# ElevenLabs (needs ELEVENLABS_API_KEY). List voices: python -m engineer --eleven-voices british
+eleven_voice = "George"   # voice name or voice_id
+eleven_model = "eleven_flash_v2_5"   # low latency, half the credits of multilingual; or eleven_v4_turbo
+eleven_stability = 0.55   # higher = steadier delivery, lower = more expressive
+eleven_similarity = 0.75
+eleven_style = 0.0        # >0 adds emotion: 0.3-0.4 for an expressive engineer, 0 for calm
+eleven_speed = 1.05       # 1.0 normal; engineers talk briskly
+edge_voice = "en-GB-RyanNeural"   # compare with: python -m engineer --audition
+edge_rate = "+10%"        # engineers talk briskly; +0% to +20%
+edge_pitch = "+0Hz"       # e.g. "-4Hz" for a deeper voice
+sapi_voice = "David"
+radio_fx = true           # team-radio filter and squelch
+radio_fx_intensity = 1.0  # 0.5 subtle, 1.0 default, 1.6 heavy
+radio_beep = true         # the F1-style beep at the start of each transmission
+sentence_gap_s = 0.12
+volume = 1.0
+# output_device = "Headphones"   # sounddevice name or index; default device if unset
+
+[listen]
+stt = "whisper"           # whisper | none (type instead)
+whisper_model = "small.en"        # base.en is lighter, medium.en more accurate
+ptt_type = "key"          # key | joystick | none
+ptt_key = "caps lock"     # any key name the `keyboard` library knows
+ptt_device = 0            # joystick: device id   (run: python -m engineer --list-buttons)
+ptt_button = 1            # joystick: button number
+ptt_interrupts = true     # pressing PTT cuts the engineer off
+ptt_sounds = true         # radio chirp when you key the mic, squelch click when you let go
+# input_device = "Microphone"
+
+[llm]
+llm = true                # use Claude for open-ended questions (needs ANTHROPIC_API_KEY)
+llm_model = "claude-haiku-5-5"   # fast and cheap; claude-sonnet-5-5 or claude-opus-5-5 for deeper strategy answers
+llm_effort = "low"        # low keeps replies fast on the radio

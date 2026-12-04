@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Your personal setup (voice IDs, wheel button, devices) - copy config.example.toml instead
+config.toml
+gui_state.json
+
+# Generated audio: contains your (cloned) voice
+cache/
+voice-samples/
+*.wav
+*.mp3
+
+# Session logs: your radio conversations
+logs/

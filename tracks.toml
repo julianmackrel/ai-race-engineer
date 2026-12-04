@@ -1,0 +1,170 @@
+# Corner names per track, used for coaching ("lost two tenths into Ascari").
+#
+# Each corner has the name the engineer says and `at`: roughly where its apex is, as a fraction
+# of the lap from the start/finish line (0.0-1.0). Positions only need to be roughly right:
+# corners the engineer detects are lined up with this list *in order*, and anything more than
+# 5 % of a lap from its listed spot is left unnamed. Flat-out corners (Eau Rouge, Copse in GT3)
+# can be listed; if you don't brake there, they're just skipped.
+#
+# After each session the log shows a line like:
+#   corner map, Autodromo Nazionale Monza: Rettifilo 0.11, Roggia 0.36, unnamed 0.62, ...
+# Use the positions there to correct or add entries. `match` is a list of lower-case pieces of
+# the track name as the sim reports it; `length_m` guards against using the wrong layout.
+
+[[track]]
+name = "Monza"
+match = ["monza"]
+length_m = 5793
+corners = [
+  { at = 0.11, name = "the Rettifilo" },
+  { at = 0.24, name = "Curva Grande" },
+  { at = 0.36, name = "Roggia" },
+  { at = 0.44, name = "Lesmo 1" },
+  { at = 0.49, name = "Lesmo 2" },
+  { at = 0.67, name = "Ascari" },
+  { at = 0.86, name = "the Parabolica" },
+]
+
+[[track]]
+name = "Le Mans"
+match = ["sarthe", "le mans", "lemans"]
+length_m = 13626
+corners = [
+  { at = 0.045, name = "the Dunlop chicane" },
+  { at = 0.075, name = "the Esses" },
+  { at = 0.14, name = "Tertre Rouge" },
+  { at = 0.29, name = "the first Mulsanne chicane" },
+  { at = 0.43, name = "the second Mulsanne chicane" },
+  { at = 0.57, name = "Mulsanne corner" },
+  { at = 0.735, name = "Indianapolis" },
+  { at = 0.785, name = "Arnage" },
+  { at = 0.85, name = "the Porsche Curves" },
+  { at = 0.91, name = "the Corvette corner" },
+  { at = 0.97, name = "the Ford chicanes" },
+]
+
+[[track]]
+name = "Spa-Francorchamps"
+match = ["spa"]
+length_m = 7004
+corners = [
+  { at = 0.045, name = "La Source" },
+  { at = 0.10, name = "Eau Rouge" },
+  { at = 0.31, name = "Les Combes" },
+  { at = 0.40, name = "Bruxelles" },
+  { at = 0.50, name = "Pouhon" },
+  { at = 0.57, name = "Fagnes" },
+  { at = 0.64, name = "Stavelot" },
+  { at = 0.79, name = "Blanchimont" },
+  { at = 0.95, name = "the Bus Stop" },
+]
+
+[[track]]
+name = "Imola"
+match = ["imola", "enzo e dino ferrari"]
+length_m = 4909
+corners = [
+  { at = 0.13, name = "Tamburello" },
+  { at = 0.23, name = "Villeneuve" },
+  { at = 0.31, name = "Tosa" },
+  { at = 0.42, name = "Piratella" },
+  { at = 0.55, name = "Acque Minerali" },
+  { at = 0.69, name = "Variante Alta" },
+  { at = 0.87, name = "Rivazza" },
+]
+
+[[track]]
+name = "Bahrain"
+match = ["bahrain", "sakhir"]
+length_m = 5412
+corners = [
+  { at = 0.07, name = "Turn 1" },
+  { at = 0.23, name = "Turn 4" },
+  { at = 0.41, name = "Turn 8" },
+  { at = 0.52, name = "Turn 10" },
+  { at = 0.58, name = "Turn 11" },
+  { at = 0.79, name = "Turn 13" },
+  { at = 0.93, name = "Turn 14" },
+]
+
+[[track]]
+name = "Fuji"
+match = ["fuji"]
+length_m = 4563
+corners = [
+  { at = 0.06, name = "the TGR corner" },
+  { at = 0.20, name = "Coca-Cola corner" },
+  { at = 0.33, name = "100R" },
+  { at = 0.42, name = "the hairpin" },
+  { at = 0.63, name = "the Dunlop chicane" },
+  { at = 0.79, name = "the GR Supra corner" },
+  { at = 0.91, name = "Panasonic" },
+]
+
+[[track]]
+name = "Lusail"
+match = ["lusail", "losail"]
+length_m = 5380
+# approximate: Lusail's corners are just numbered, positions from the layout
+corners = [
+  { at = 0.09, name = "Turn 1" },
+  { at = 0.25, name = "Turn 4" },
+  { at = 0.37, name = "Turn 6" },
+  { at = 0.56, name = "Turn 10" },
+  { at = 0.70, name = "Turn 12" },
+  { at = 0.94, name = "Turn 16" },
+]
+
+[[track]]
+name = "Circuit of the Americas"
+match = ["americas", "cota", "texas"]
+length_m = 5513
+corners = [
+  { at = 0.07, name = "Turn 1" },
+  { at = 0.51, name = "Turn 11" },
+  { at = 0.62, name = "Turn 12" },
+  { at = 0.79, name = "Turn 15" },
+  { at = 0.97, name = "Turn 20" },
+]
+
+[[track]]
+name = "Interlagos"
+match = ["interlagos", "carlos pace", "brazil"]
+length_m = 4309
+corners = [
+  { at = 0.08, name = "the Senna S" },
+  { at = 0.30, name = "Descida do Lago" },
+  { at = 0.40, name = "Ferradura" },
+  { at = 0.55, name = "Pinheirinho" },
+  { at = 0.62, name = "Bico de Pato" },
+  { at = 0.71, name = "Mergulho" },
+  { at = 0.77, name = "Junção" },
+]
+
+[[track]]
+name = "Silverstone"
+match = ["silverstone"]
+length_m = 5891
+corners = [
+  { at = 0.13, name = "Village" },
+  { at = 0.16, name = "the Loop" },
+  { at = 0.33, name = "Brooklands" },
+  { at = 0.37, name = "Luffield" },
+  { at = 0.47, name = "Copse" },
+  { at = 0.57, name = "Becketts" },
+  { at = 0.71, name = "Stowe" },
+  { at = 0.85, name = "Club" },
+]
+
+[[track]]
+name = "Sebring"
+match = ["sebring"]
+length_m = 6019
+corners = [
+  { at = 0.05, name = "Turn 1" },
+  { at = 0.12, name = "the Hairpin" },
+  { at = 0.30, name = "Turn 7" },
+  { at = 0.45, name = "Turn 10" },
+  { at = 0.62, name = "Turn 13" },
+  { at = 0.95, name = "Sunset Bend" },
+]

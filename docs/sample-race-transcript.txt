@@ -1,0 +1,57 @@
+00:02.5  L1  ENG  Radio check. Loud and clear. Race at Mockingbird Park, I'm with you.
+00:51.4  L1  ENG  That's a track limits warning, number 1.
+01:23.9  L2  ENG  That lap's deleted, track limits. Gap ahead point four. Becker behind, 1.4.
+02:45.1  L3  ENG  Strategy: we're on a one-stop, energy limited. Window opens lap 9, latest lap 19.
+02:55.1  L3  ENG  1 21 point 2. P6 now, good move. Gap ahead point two, closing two tenths a lap. Tanaka is point one back.
+03:25.9  L3  YOU  how's the fuel?
+03:25.9  L3  ENG  Energy 87 percent, about 16.4 laps worth. We're short 7.1 laps, need to save.
+04:06.1  L4  ENG  1 21 point 0, that's a new personal best! Up by a tenth. Up to P5, nice. Gap to Lindqvist point eight. Ruiz behind, point seven. Energy 84 percent, good for 15.8 laps this stint. Fronts are running hot, ease the entries and don't overdrive it.
+04:32.5  L4  ENG  Yellow flag in sector two. Careful.
+05:06.3  L4  ENG  Track's clear.
+05:27.6  L5  ENG  1 21 point 5. Lindqvist ahead, point five, closing four tenths a lap. Car behind at point six.
+06:08.6  L5  YOU  gap behind?
+06:08.6  L5  ENG  Car behind at point three.
+06:48.4  L6  ENG  1 20 point 8, that's a new personal best! Up by two tenths. Up to P4, nice. Moreau ahead, point eight. Lindqvist is 1.1 back.
+07:06.2  L6  ENG  There's still more in it. Lost three tenths in turn 4, you braked about 35 metres early and apex speed was 17 k down.
+08:11.2  L7  ENG  1 22 point 8. Down to P5. Gap to Ruiz point one. Lindqvist behind, point three, he's taking eight tenths a lap. Energy 68 percent, good for 12.9 laps this stint.
+09:33.0  L8  ENG  1 21 point 8. Ruiz ahead, point three, losing three tenths a lap. Car behind at point seven, you're pulling away. Front tyres are overheating. Manage the understeer.
+10:54.3  L9  ENG  Pit window is open. Box now and you rejoin P11, 18 seconds behind Silva.
+11:04.4  L9  ENG  1 21 point 4. Up to P4, nice. Gap ahead 1.1. Ruiz behind, point three.
+11:14.8  L9  ENG  Watch the undercut, Ruiz is point three back. If he boxes, we cover next lap.
+11:28.4  L9  ENG  Turn 2 keeps costing you, about three tenths every lap. Try a slightly later brake and focus on the exit.
+11:36.2  L9  YOU  where am I losing time?
+11:36.5  L9  ENG  Biggest losses are turn 5, about three tenths and turn 2, about two tenths.
+12:16.6  L10 ENG  Undercut's on. Fresh tyres are worth about four tenths a lap, gap ahead is point four. Box this lap.
+12:28.4  L10 ENG  1 22 point 3. Down to P5. Ruiz ahead, point four. Energy 52 percent, good for 10 laps this stint.
+12:42.1  L10 ENG  For the stop, set virtual energy to 86 percent. Four tyres.
+13:14.7  L10 ENG  Box box, box box. Box this lap.
+13:36.4  L10 ENG  In the pit lane. Hit your marks.
+14:31.3  L11 ENG  Out of the pits. Mind the white line, tyres will be cold for a lap.
+15:06.5  L11 YOU  box this lap
+15:06.5  L11 ENG  Copy, box this lap. We're ready for you.
+15:12.9  L11 ENG  For the stop, set virtual energy to 81 percent. Four tyres.
+15:22.5  L11 ENG  Box box, box box. Box this lap.
+15:44.5  L11 ENG  In the pit lane. Hit your marks.
+16:39.4  L12 ENG  Out of the pits. Mind the white line, tyres will be cold for a lap.
+17:54.7  L13 ENG  Gap ahead 20 seconds. Energy 95 percent, plus 4.1 laps. We're fine.
+19:15.8  L14 ENG  1 21 point 1. Novak ahead, 16 seconds.
+20:38.5  L15 ENG  That's our last stop. 12 laps to go, energy is good to the end. Let's go racing.
+20:49.6  L15 ENG  1 22 point 7. Novak ahead, 17 seconds, losing 1.5 seconds a lap. Fronts are running hot, ease the entries and don't overdrive it.
+21:03.7  L15 ENG  Turn 2 keeps costing you, about two tenths every lap. Try a slightly later brake and focus on the exit.
+21:59.8  L16 ENG  1 21 point 3. Gap ahead point nine. Energy 79 percent, plus 4.1 laps. We're fine.
+23:20.5  L17 ENG  Personal best, 1 20 point 7. Good job. P10 now, good move. Gap to Hart point five.
+24:42.4  L18 ENG  1 21 point 9. P9 now, good move. Gap to Becker 8.5.
+24:51.7  L18 ENG  Lost four tenths in turn 3, you braked about 25 metres early and apex speed was 8 k down.
+26:03.6  L19 ENG  1 21 point 1. Becker ahead, 7.1, closing 1.5 seconds a lap. Energy 63 percent, plus 3.9 laps. We're fine. Fronts are running hot, ease the entries and don't overdrive it.
+27:25.5  L20 ENG  1 21 point 9. Gap ahead 5.8, closing 1.3 seconds a lap.
+27:51.6  L20 ENG  Track limits. That's 2, watch the white lines.
+28:47.0  L21 ENG  That lap's deleted, track limits. P9. Gap ahead 5.1, you took seven tenths.
+30:08.4  L22 ENG  1 21 point 4. Gap ahead 3.3, closing 1.8 seconds a lap. Energy 47 percent, plus 3.9 laps. We're fine.
+30:30.3  L22 ENG  That's a track limits warning, number 3.
+31:29.9  L23 ENG  Lap invalidated. Gap ahead 1.9, you took 1.3 seconds. Fronts are running hot, ease the entries and don't overdrive it.
+32:54.0  L24 ENG  1 21 point 5. Up to P8, nice. Tanaka ahead, 5.3, you took 1.9 seconds. Becker is 1.1 back, you're pulling away.
+33:08.7  L24 ENG  Turn 3 keeps costing you, about a tenth every lap. Try a slightly later brake and focus on the exit.
+34:13.4  L25 ENG  1 22 point 0. Up to P8, nice. Gap ahead 5.0. Becker is 1.3 back. Energy 32 percent, plus 4 laps. We're fine.
+35:35.4  L26 ENG  Final lap, final lap. Keep it clean.
+35:44.0  L26 ENG  1 22 point 0. Tanaka ahead, 4.3, closing six tenths a lap. Car behind at 1.6, you're pulling away.
+36:57.9  L27 ENG  Chequered flag. P8. Good effort, good points, bring it home safely.
